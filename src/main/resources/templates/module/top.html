@@ -1,0 +1,97 @@
+<script th:src="@{/js/top.js}"></script>
+
+<header class="pb-3 mb-4 border-bottom">
+	<div class="container d-flex flex-wrap justify-content-center">	
+		<!-- 메뉴 -->
+		<div class="d-flex align-items-center text-body-emphasis text-decoration-none mb-3 mb-lg-0 me-lg-auto">
+			<a href="#" title="메뉴"><img th:src="@{/icons/menu2.png}" id="menu-img" width="40"></a>	
+			<a th:href="@{/cars}" class="a-logo"><span class="fs-4 mx-3">CarSale</span></a>		
+		</div>
+		
+		<!-- 검색 : 제조회사, 차량명, 차량구분 -->
+		<nav class="align-self-center navbar mt-3">
+			<div class="container-fluid">
+			<a class="navbar-brand"></a>
+			<form th:action="@{/cars/search}" method="post" class="d-flex" role="search">
+				<input name="keyword" class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+				<button class="btn btn-outline-secondary" type="submit">
+					<!-- 검색 아이콘 -->
+					<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+					  <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+					</svg>
+				</button>
+			</form>
+			</div>
+		</nav>
+		
+		<!-- 제조회사별 검색  -->
+		<select name="s-company" id="s-company" class="align-self-center nav-link me-3 ms-2">
+			<option>제조회사</option>
+			<option value="기아" th:selected="${keyword == '기아'}">기아</option>
+			<option value="현대" th:selected="${keyword == '현대'}">현대</option>
+		</select>
+		
+		<!-- 연료타입별 검색 -->
+		<select name="s-fuelType" id="s-fuelType" class="align-self-center nav-link me-3 ms-2">
+			<option>연료타입</option>
+			<option value="전기" th:selected="${keyword == '전기'}">전기</option>
+			<option value="휘발유" th:selected="${keyword == '휘발유'}">휘발유</option>
+			<option value="경유" th:selected="${keyword == '경유'}">경유</option>
+		</select>
+		
+		<!-- 차량구분별 검색 -->
+		<select name="s-category" id="s-category" class="align-self-center nav-link me-3 ms-2">
+			<option>차량구분</option>
+			<option value="경차" th:selected="${keyword == '경차'}">경차</option>
+			<option value="소형 SUV" th:selected="${keyword == '소형 SUV'}">소형 SUV</option>
+			<option value="준중형 세단" th:selected="${keyword == '준중형 세단'}">준중형 세단</option>
+			<option value="준중형 해치백" th:selected="${keyword == '준중형 해치백'}">준중형 해치백</option>
+			<option value="준중형 SUV" th:selected="${keyword == '준중형 SUV'}">준중형 SUV</option>
+			<option value="중형 세단" th:selected="${keyword == '중형 세단'}">중형 세단</option>
+			<option value="중형 SUV" th:selected="${keyword == '중형 SUV'}">중형 SUV</option>
+			<option value="준대형 세단" th:selected="${keyword == '준대형 세단'}">준대형 세단</option>
+			<option value="준대형 SUV" th:selected="${keyword == '준대형 SUV'}">준대형 SUV</option>
+			<option value="대형 세단" th:selected="${keyword == '대형 세단'}">대형 세단</option>
+			<option value="대형 SUV" th:selected="${keyword == '대형 SUV'}">대형 SUV</option>
+			<option value="MPV" th:selected="${keyword == 'MPV'}">MPV</option>
+			<option value="픽업 트럭" th:selected="${keyword == '픽업 트럭'}">픽업 트럭</option>
+		</select>
+		
+		<!-- 공지사항, QNA, FAQ(자주 묻는 질문)  -->
+		<select name="s-board" id="s-board" class="align-self-center nav-link me-3 ms-2">
+			<option>회원알림</option>
+			<option value="공지사항">공지사항</option>
+			<option value="QNA">QNA</option>
+			<option value="FAQ">FAQ</option>
+		</select>
+		
+		<!-- 관리자용 메뉴 -->
+		<a sec:authorize="hasRole('ROLE_ADMIN')" th:href="@{/cars/admin/add}" class="nav-link align-self-center mx-2">도서 등록</a>
+		
+		<!-- 회원가입, 로그인 : 익명 상태(로그인을 하지 않은 상태) --> 
+		<a sec:authorize="isAnonymous()" th:href="@{/member/add}" class="nav-link align-self-center ms-3">회원가입</a>
+		<a sec:authorize="isAnonymous()" th:href="@{/login}" class="nav-link align-self-center ms-3">로그인</a>
+		<!-- 아이디 확인, 로그아웃 : 인증 상태(로그인을 한 상태) -->
+		<a sec:authorize="isAuthenticated()" th:href="@{|/member/update/${#authentication.getPrincipal().getUsername()}|}" class="nav-link align-self-center ms-2" title="회원정보">
+			<span class="a-id">[[${#authentication.getPrincipal().getUsername()}]]</span>님
+		</a>
+		<a sec:authorize="isAuthenticated()" th:href="@{/logout}" class="nav-link align-self-center ms-2">로그아웃</a>
+		
+		<!-- 구매상담 -->
+		<a sec:authorize="isAnonymous()" th:href="|javascript:alert('로그인을 해주세요.')|" class="nav-link align-self-center ms-4" title="구매상담">
+			<img th:src="@{/icons/consult1.png}" width="40">
+		</a>		
+		<a sec:authorize="isAuthenticated()" th:href="@{|/cart/member/${#authentication.getPrincipal().getUsername()}|}" class="nav-link align-self-center ms-4" title="구매상담">
+			<img th:src="@{/icons/consult1.png}" width="40">
+		</a>
+		
+		<!-- 시승신청 -->
+		<a sec:authorize="isAnonymous()" th:href="|javascript:alert('로그인을 해주세요.')|" class="nav-link align-self-center ms-4" title="시승신청">
+			<img th:src="@{/icons/drive.png}" width="40">
+		</a>		
+		<a sec:authorize="isAuthenticated()" th:href="@{|/order/member/${#authentication.getPrincipal().getUsername()}|}" class="nav-link align-self-center ms-4" title="시승신청">
+			<img th:src="@{/icons/drive.png}" width="40">
+		</a>		
+		
+	</div>
+</header>

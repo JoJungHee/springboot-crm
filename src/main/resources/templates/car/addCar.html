@@ -1,0 +1,130 @@
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>차량등록</title>
+	<th:block th:replace="~{/module/link.html}"></th:block>
+</head>
+<body>
+<div class="container py-4">
+	<!-- 헤더 -->
+	<th:block th:replace="~{/module/top.html}"></th:block>
+	
+	<!-- 본문 상단 -->
+	<div class="p-5 mb-4 bg-info-subtle rounded-3">
+		<div class="container-fluid py-5">
+			<h1 class="display-5 fw-bold">차량 등록</h1>
+			<p class="col-md-8">CarSale</p>
+		</div>
+	</div>
+	<!-- 본문 내용 -->
+	<div class="row align-items-md-stretch">
+		<form th:object="${car}" th:action="@{/cars/admin/add}" method="post" enctype="multipart/form-data">
+			<legend class="mb-4">차량 등록</legend>
+			<div class="mb-3 row">
+				<label class="col-sm-2 control-label">차량 ID</label>
+				<div class="col-sm-4">
+					<input type="text" name="carId" class="form-control" th:field="*{carId}">
+				</div>
+				<div class="col-sm-4">
+					<p class="text-danger" th:errors="*{carId}"></p>
+				</div>
+			</div>
+			<div class="mb-3 row">
+				<label class="col-sm-2 control-label">차량명</label>
+				<div class="col-sm-4">
+					<input type="text" name="name" class="form-control" th:field="*{name}">
+				</div>
+				<div class="col-sm-4">
+					<p class="text-danger" th:errors="*{name}"></p>
+				</div>
+			</div>
+			<div class="mb-3 row">
+				<label class="col-sm-2 control-label">가격</label>
+				<div class="col-sm-4">
+					<input type="number" name="price" class="form-control" th:field="*{price}">
+				</div>
+				<div class="col-sm-4">
+					<p class="text-danger" th:errors="*{price}"></p>
+				</div>
+			</div>
+			<div class="mb-3 row">
+				<label class="col-sm-2 control-label">제조회사</label>
+				<div class="col-sm-4">
+					<select name="company" class="form-control">
+						<option selected>기아</option>
+						<option>현대</option>
+					</select>
+				</div>
+				<div class="col-sm-4">
+					<p class="text-danger" th:errors="*{company}"></p>
+				</div>
+			</div>
+			<div class="mb-3 row">
+				<label class="col-sm-2 control-label">해외공장</label>
+				<div class="col-sm-4">
+					<select name="plant" class="form-control">
+						<option selected>US</option>
+						<option>China</option>
+						<option>Slovakia</option>
+						<option>Mexico</option>
+						<option>India</option>
+					</select>
+				</div>
+				<div class="col-sm-4">
+					<p class="text-danger" th:errors="*{plant}"></p>
+				</div>
+			</div>
+			<div class="mb-3 row">
+				<label class="col-sm-2 control-label">차량구분</label>
+				<div class="col-sm-4">
+					<select name="category" class="form-control">
+						<option selected>준중형 세단</option>
+						<option>준중형 해치백</option>
+						<option>준중형 SUV</option>
+						<option>중형 세단</option>
+						<option>중형 SUV</option>
+						<option>준대형 세단</option>
+						<option>준대형 SUV</option>
+						<option>대형 세단</option>
+						<option>대형 SUV</option>
+					</select>
+				</div>
+				<div class="col-sm-4">
+					<p class="text-danger" th:errors="*{category}"></p>
+				</div>
+			</div>
+			
+			<div class="mb-3 row">
+				<label class="col-sm-2 control-label">연료타입</label>
+				<div class="col-sm-4">
+					<select name="category" class="form-control">
+						<option selected>준중형 세단</option>
+						<option>전기</option>
+						<option>휘발유</option>
+						<option>경유</option>
+					</select>
+				</div>
+				<div class="col-sm-4">
+					<p class="text-danger" th:errors="*{fuelType}"></p>
+				</div>
+			</div>
+			<!-- 파일 업로드 : 전체 -->
+			<div class="mb-3 mt-4 row">
+				<label class="col-sm-2 control-label">차량 이미지(전체)</label>
+				<div class="col-sm-4">
+					<input type="file" name="carImage" class="form-control">
+				</div>
+			</div>
+			<div class="mb-3 row">
+				<div class="col-sm-10 col-sm-offset-2">
+					<button type="submit" class="btn btn-primary">차량등록</button>
+				</div>
+			</div>
+		</form>
+	</div>
+	
+	<!-- 푸터 -->
+	<th:block th:replace="~{/module/bottom.html}"></th:block>
+</div>
+</body>
+</html>

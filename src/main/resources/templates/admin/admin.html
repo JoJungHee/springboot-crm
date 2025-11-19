@@ -1,0 +1,30 @@
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>CarSale</title>
+	<th:block th:replace="~{/module/link.html}"></th:block>
+</head>
+<body>
+<div class="container py-4">
+	
+	<!-- 본문 내용 -->
+	<div class="container d-flex flex-wrap justify-content-center d-index">
+		<div class="align-self-center mx-5">
+			<img th:src="@{/icons/customer.png}" width="90">
+			<h5 class="text-center mt-2">고객</h5>
+		</div>
+		<!-- 고객 관리 -->
+		<div class="align-self-center mx-5">
+			<img th:src="@{/icons/manager.png}" width="90">
+			<h5 class="text-center mt-2">딜러</h5>
+		</div>
+		<!-- 분석 자료 -->
+		<div class="align-self-center mx-5">
+			<img th:src="@{/icons/admin.png}" width="90">
+			<h5 class="text-center mt-2">관리자</h5>
+		</div>
+	</div>
+	
+</div>
+</body>
+</html>

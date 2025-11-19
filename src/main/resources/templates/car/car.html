@@ -1,0 +1,123 @@
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>상품상세정보</title>
+	<!-- css, js 링크 -->
+	<th:block th:replace="~{/module/link.html}"></th:block>
+</head>
+<body>
+<div class="container py-4">
+	<!-- 헤더 -->
+	<th:block th:replace="~{/module/top.html}"></th:block>
+	
+	<!-- 본문 상단 -->
+	<div class="p-5 mb-4 bg-body-tertiary rounded-3">
+		<div class="container-fluid py-5">
+			<h1 class="display-5 fw-bold">차량 정보</h1>
+			<p class="col-md-8">CarSale</p>
+		</div>
+	</div>
+	<!-- 본문 내용 1 -->
+	<div class="row align-items-md-stretch">
+		<!-- 상단 : 왼쪽 -->
+		<!-- 아래쪽에 썸네일 이미지를 추가할 것 -->
+		<div class="col-md-7 me-5 text-center left-content">
+			<img th:src="|/CarSale/images/${car.fileName}|" class="mb-2 mt-3 img-2">
+			<!-- 이미지 다운로드 -->
+			<div>
+				<a th:href="@{|/cars/download?file=${car.fileName}|}" class="nav-link">
+					<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-download" viewBox="0 0 16 16">
+					  <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5"/>
+					  <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z"/>
+					</svg>
+				</a>
+			</div>
+		</div>
+		<!-- 상단 : 오른쪽 -->
+		<div class="col-md-4 ms-5 mt-5">
+			<h2 th:text="${car.name}" class="fw-bold mb-5"></h2>
+			
+			<div class="d-details">
+				<p><b>제조회사</b> : <a th:href="@{|/cars/state?state=company&keyword=${car.company}|}"><span>[[${car.company}]]</span></a></p>
+				<p><b>차랑구뷴</b> : <a th:href="@{|/cars/state?state=category&keyword=${car.category}|}"><span>[[${car.category}]]</span></a></p>
+				<p><b>연료타입</b> : <a th:href="@{|/cars/state?state=fuelType&keyword=${car.fuelType}|}"><span>[[${car.fuelType}]]</span></a></p>
+				<p><b>정가</b> : <span class="text-danger">[[${#numbers.formatInteger(car.price,3,'COMMA')}]]원</span></p>
+			</div>
+			
+			<div class="d-btns">
+				<form method="post" name="addCartForm">
+					<!-- PUT 방식 설정, @PutMapping으로 받아서 처리 -->
+					<input type="hidden" name="_method" value="put">
+					
+					<!-- 도서주문, 장바구니에서 사용 -->
+					<input type="hidden" id="carId" th:value="${car.carId}">
+					<input type="hidden" id="memberId" sec:authorize="isAuthenticated()" th:value="${#authentication.getPrincipal().getUsername()}">
+					
+					<!--
+					<a th:href="@{|/order/${#authentication.getPrincipal().getUsername()}/${book.bookId}|}" 
+						class="btn btn-success me-3" role="button">도서주문 &raquo;</a>
+					-->
+					<a sec:authorize="isAuthenticated()" id="btnOrderAdd" class="btn btn-success me-3">
+						차량주문
+					</a>
+					
+					<a sec:authorize="isAuthenticated()" id="btnCartAdd" class="btn btn-primary me-3">
+						구매상담
+					</a>
+					
+					<a sec:authorize="isAnonymous()" th:href="|javascript:alert('로그인을 해주세요.')|" class="btn btn-lg btn-outline-dark me-3 rounded-0" role="button">
+						구매상담
+					</a>
+					<a th:href="@{/cars}" class="btn btn-lg btn-dark rounded-0" role="button">견적보기</a>
+				</form>	
+			</div>
+		</div>
+	</div>
+	
+	<hr>
+	<!-- 본문 내용 2 -->
+	<div class="row align-items-md-stretch mt-5">
+		<div class="col-md-12 bottom-content">
+			<h4 class="fw-bold h-d">[[${car.name}]]</h4>
+			<p class="p-d1">
+				<a th:href="@{|/cars/state?state=company&keyword=${car.company}|}">[[${car.company}]]</a> | 
+				<a th:href="@{|/cars/state?state=category&keyword=${car.category}|}">[[${car.category}]]</a></p>
+		</div>
+		<div class="col-md-12 bottom-content2">
+			<img th:src="|/CarSale/images/${car.name}02.png|">
+			<img th:src="|/CarSale/images/${car.name}03.png|">
+			<img th:src="|/CarSale/images/${car.name}04.png|">
+			<img th:src="|/CarSale/images/${car.name}05.png|">
+		</div>
+	</div>
+	
+	<!-- carousel(slider) : slick - 관련 상품 (제목, 저자, 상품분류 별로 5개씩 관련 상품) -->
+	<div class="row align-items-md-stretch text-center mt-5">
+		<div class="col-md-4 text-start b-mark1 d-flex align-items-center">
+			<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-journal-richtext me-2" viewBox="0 0 16 16">
+			  <path d="M7.5 3.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0m-.861 1.542 1.33.886 1.854-1.855a.25.25 0 0 1 .289-.047L11 4.75V7a.5.5 0 0 1-.5.5h-5A.5.5 0 0 1 5 7v-.5s1.54-1.274 1.639-1.208M5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5"/>
+			  <path d="M3 0h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-1h1v1a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v1H1V2a2 2 0 0 1 2-2"/>
+			  <path d="M1 5v-.5a.5.5 0 0 1 1 0V5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0V8h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0v.5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1z"/>
+			</svg>
+			관련 상품
+		</div>
+		
+		<!-- 관련 상품 슬라이더 -->
+		<!--
+		<div class="d-slick">
+			<div class="slider2">
+				<div th:each="s : ${sliderList3}">
+					<a th:href="@{|/books/book/${s.bookId}|}"><img th:src="|/BookMarket/images/${s.fileName}|"></a>
+				</div>
+			</div>
+		</div>
+		-->
+	</div>
+	
+	<hr>
+	
+	<!-- 푸터 -->
+	<th:block th:replace="~{/module/bottom.html}"></th:block>
+</div>
+</body>
+</html>
